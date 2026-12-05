@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Biodata - Aprilia Sari</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#f3f8f6',
+                            100: '#e0ede8',
+                            200: '#c3dcd3',
+                            300: '#9ac3b5',
+                            400: '#6ea393',
+                            500: '#4e8777',
+                            600: '#3c6c5f',
+                            700: '#32574d',
+                            800: '#2b4740',
+                            900: '#253b36',
+                        },
+                        tealsoft: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi halus tanpa link luar */
+        body {
+            background-color: #f4f8f7;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(154, 195, 181, 0.22) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(20, 184, 166, 0.14) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(110, 163, 147, 0.18) 0px, transparent 50%);
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .edit-ring {
+            transition: all 0.2s ease;
+        }
+        .edit-ring:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.25);
+            border-color: #0d9488;
+        }
+
+        /* Animasi lembut */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-entry {
+            animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900 pb-14">
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Modal Konfirmasi Reset (Pengganti confirm) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+                <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900">Kembalikan Data Awal?</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                Semua perubahan teks dan foto profil yang sudah kamu simpan permanen akan dikembalikan ke biodata asli <strong>Aprilia Sari</strong>.
+            </p>
+            <div class="flex items-center justify-end gap-3 mt-6">
+                <button type="button" onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+                    Batal
+                </button>
+                <button type="button" onclick="confirmResetData()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition">
+                    Ya, Reset Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Control Bar (Tanpa Link Eksternal) -->
+    <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-sage-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-sage-600 text-white flex items-center justify-center shadow-sm">
+                    <i data-lucide="stethoscope" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-slate-900 text-base sm:text-lg tracking-tight block leading-none">Portofolio Siswa</span>
+                    <span class="text-[11px] font-medium text-sage-600 flex items-center gap-1 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+                        Tersimpan Permanen di Perangkat
+                    </span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2">
+                <button type="button" id="btn-reset" onclick="openResetModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-amber-700 hover:bg-amber-50 border border-slate-200 transition flex items-center gap-1.5" title="Kembalikan ke data asli">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Reset Awal</span>
+                </button>
+
+                <button type="button" id="btn-toggle-edit" onclick="toggleEditMode()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sage-700 hover:bg-sage-800 text-white shadow-sm transition flex items-center gap-2">
+                    <i data-lucide="pencil" class="w-4 h-4" id="edit-btn-icon"></i>
+                    <span id="edit-btn-text">Edit Biodata</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
+
+        <!-- Banner Info Saat Mode Edit Aktif -->
+        <div id="edit-banner" class="hidden rounded-2xl bg-teal-50 border border-teal-200 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-entry">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="edit-3" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-teal-950 text-sm">Mode Edit Aktif</h4>
+                    <p class="text-xs text-teal-800">Ubah teks biodata atau ganti foto profil, lalu klik <strong>Simpan Permanen</strong> agar tersimpan otomatis.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+                <button type="button" onclick="cancelEdit()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-white hover:bg-slate-100 border border-slate-200 transition">
+                    Batal
+                </button>
+                <button type="button" onclick="saveProfileData()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition flex items-center gap-1.5">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                    Simpan Permanen
+                </button>
+            </div>
+        </div>
+
+        <!-- Hero Profile Card -->
+        <section class="glass-card rounded-3xl shadow-sm overflow-hidden animate-entry">
+            <!-- Cover Header Estetik Nuansa Medis & Alam -->
+            <div class="h-32 sm:h-40 bg-gradient-to-r from-sage-700 via-teal-600 to-sage-500 relative overflow-hidden">
+                <!-- Dekorasi Geometri Halus -->
+                <div class="absolute -right-10 -top-10 w-52 h-52 rounded-full bg-white/10 blur-xl"></div>
+                <div class="absolute left-1/3 -bottom-16 w-64 h-64 rounded-full bg-teal-300/15 blur-2xl"></div>
+                <div class="absolute top-4 right-5 bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-medium px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>Portofolio Pelajar</span>
+                </div>
+            </div>
+
+            <!-- Profil Utama -->
+            <div class="px-6 sm:px-8 pb-8 relative">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 -mt-14 sm:-mt-16">
+                    <!-- Avatar + Upload Trigger -->
+                    <div class="flex flex-col sm:flex-row sm:items-end gap-5">
+                        <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-white p-1.5 shadow-md border border-sage-100 shrink-0 group">
+                            <img id="display-avatar" src="" alt="Foto Profil Aprilia Sari" class="w-full h-full object-cover rounded-2xl bg-sage-50">
+                            
+                            <!-- Tombol Ganti Foto (Muncul saat Mode Edit) -->
+                            <label id="avatar-upload-btn" for="input-avatar" class="hidden absolute inset-1.5 rounded-2xl bg-slate-900/60 text-white flex-col items-center justify-center cursor-pointer hover:bg-slate-900/75 transition text-center p-2">
+                                <i data-lucide="camera" class="w-6 h-6 mb-1"></i>
+                                <span class="text-[11px] font-semibold leading-tight">Ganti Foto</span>
+                            </label>
+                            <input type="file" id="input-avatar" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+                        </div>
+
+                        <div class="pb-1">
+                            <!-- View Mode Nama -->
+                            <div class="view-field">
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <h1 id="view-nama" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Aprilia Sari</h1>
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200">
+                                        <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+                                        Siswi Aktif
+                                    </span>
+                                </div>
+                                <p class="text-slate-500 text-sm sm:text-base mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                                    <span class="inline-flex items-center gap-1.5 font-medium text-sage-700">
+                                        <i data-lucide="school" class="w-4 h-4"></i>
+                                        <span id="view-sekolah-sub">SMPN 47 BATAM</span>
+                                    </span>
+                                    <span class="text-slate-300">•</span>
+                                    <span class="inline-flex items-center gap-1.5 text-slate-600">
+                                        <i data-lucide="hash" class="w-4 h-4 text-teal-600"></i>
+                                        NISN: <strong id="view-nisn-sub" class="font-semibold text-slate-800">01O7790627</strong>
+                                    </span>
+                                </p>
+                            </div>
+
+                            <!-- Edit Mode Nama -->
+                            <div class="edit-field hidden space-y-2 max-w-md">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-sage-700">Nama Lengkap</label>
+                                <input type="text" id="input-nama" class="edit-ring w-full px-3.5 py-2 rounded-xl border border-sage-300 bg-white font-display font-bold text-lg text-slate-900" placeholder="Masukkan nama lengkap">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Badges (Cita-cita & Hobi) -->
+                    <div class="flex flex-wrap gap-2.5 pb-1">
+                        <div class="px-3.5 py-2 rounded-2xl bg-sage-50 border border-sage-200/80 flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
+                                <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">Cita-Cita</span>
+                                <span id="view-citacita-badge" class="text-xs sm:text-sm font-bold text-slate-800">DOKTER</span>
+                            </div>
+                        </div>
+
+                        <div class="px-3.5 py-2 rounded-2xl bg-sage-50 border border-sage-200/80 flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                <i data-lucide="trophy" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">Hobi Utama</span>
+                                <span id="view-hobi-badge" class="text-xs sm:text-sm font-bold text-slate-800">OLAHRAGA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid Konten Utama: Biodata Lengkap & Kartu Inspirasi -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Kolom Kiri (2 Kolom): Data Identitas Lengkap -->
+            <section class="lg:col-span-2 glass-card rounded-3xl p-6 sm:p-8 shadow-sm animate-entry" style="animation-delay: 0.08s;">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center">
+                            <i data-lucide="user-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900">Biodata Diri Lengkap</h2>
+                            <p class="text-xs text-slate-500">Informasi identitas resmi pelajar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar Item Biodata -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    
+                    <!-- 1. Nama Lengkap -->
+                    <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 hover:border-sage-300 transition">
+                        <div class="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
+                            <i data-lucide="user" class="w-3.5 h-3.5 text-teal-600"></i>
+                            <span>Nama Lengkap</span>
+                        </div>
+                        <p id="view-nama-card" class="view-field font-display font-bold text-slate-800 text-base">APRILIA SARI</p>
+                        <p class="edit-field hidden text-xs text-slate-400 italic mt-1">Diubah pada bagian profil atas</p>
+                    </div>
+
+                    <!-- 2. NISN -->
+                    <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 hover:border-sage-300 transition">
+                        <div class="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
+                            <i data-lucide="fingerprint" class="w-3.5 h-3.5 text-teal-600"></i>
+                            <span>NISN</span>
+                        </div>
+                        <p id="view-nisn" class="view-field font-display font-bold text-slate-800 text-base tracking-wide">01O7790627</p>
+                        <input type="text" id="input-nisn" class="edit-field hidden edit-ring w-full px-3 py-1.5 rounded-xl border border-sage-300 bg-white font-semibold text-sm text-slate-800" placeholder="Nomor NISN">
+                    </div>
+
+                    <!-- 3. Jenis Kelamin -->
+                    <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 hover:border-sage-300 transition">
+                        <div class="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
+                            <i data-lucide="smile" class="w-3.5 h-3.5 text-teal-600"></i>
+                            <span>Jenis Kelamin</span>
+                        </div>
+                        <p id="view-jk" class="view-field font-display font-bold text-slate-800 text-base">PEREMPUAN</p>
+                        <select id="input-jk" class="edit-field hidden edit-ring w-full px-3 py-1.5 rounded-xl border border-sage-300 bg-white font-semibold text-sm text-slate-800">
+                            <option value="PEREMPUAN">PEREMPUAN</option>
+                            <option value="LAKI-LAKI">LAKI-LAKI</option>
+                        </select>
+                    </div>
+
+                    <!-- 4. Agama -->
+                    <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 hover:border-sage-300 transition">
+                        <div class="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
+                            <i data-lucide="moon-star" class="w-3.5 h-3.5 text-teal-600"></i>
+                            <span>Agama</span>
+                        </div>
+                        <p id="view-agama" class="view-field font-display font-bold text-slate-800 text-base">ISLAM</p>
+                        <select id="input-agama" class="edit-field hidden edit-ring w-full px-3 py-1.5 rounded-xl border border-sage-300 bg-white font-semibold text-sm text-slate-800">
+                            <option value="ISLAM">ISLAM</option>
+                            <option value="KRISTEN">KRISTEN</option>
+                            <option value="KATOLIK">KATOLIK</option>
+                            <option value="HINDU">HINDU</option>
+                            <option value="BUDDHA">BUDDHA</option>
+                            <option value="KONGHUCU">KONGHUCU</option>
+                        </select>
+                    </div>
+
+                    <!-- 5. Asal Sekolah -->
+                    <div class="sm:col-span-2 p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 hover:border-sage-300 transition">
+                        <div class="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
+                            <i data-lucide="building-2" class="w-3.5 h-3.5 text-teal-600"></i>
+                            <span>Asal Sekolah</span>
+                        </div>
+                        <p id="view-sekolah" class="view-field font-display font-bold text-slate-800 text-base">SMPN 47 BATAM</p>
+                        <input type="text" id="input-sekolah" class="edit-field hidden edit-ring w-full px-3 py-1.5 rounded-xl border border-sage-300 bg-white font-semibold text-sm text-slate-800" placeholder="Nama sekolah">
+                    </div>
+
+                    <!-- 6. Cita-cita -->
+                    <div class="p-4 rounded-2xl bg-teal-50/60 border border-teal-200/70 hover:border-teal-400 transition">
+                        <div class="flex items-center gap-2 text-xs font-semibold text-teal-700 uppercase tracking-wider mb-1.5">
+                            <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-teal-600"></i>
+                            <span>Cita-Cita</span>
+                        </div>
+                        <p id="view-citacita" class="view-field font-display font-bold text-teal-950 text-base">DOKTER</p>
+                        <input type="text" id="input-citacita" class="edit-field hidden edit-ring w-full px-3 py-1.5 rounded-xl border border-teal-300 bg-white font-semibold text-sm text-slate-800" placeholder="Cita-cita masa depan">
+                    </div>
+
+                    <!-- 7. Hobi -->
+                    <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/70 hover:border-emerald-400 transition">
+                        <div class="flex items-center gap-2 text-xs font-semibold text-emerald-700 uppercase tracking-wider mb-1.5">
+                            <i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-600"></i>
+                            <span>Hobi</span>
+                        </div>
+                        <p id="view-hobi" class="view-field font-display font-bold text-emerald-950 text-base">OLAHRAGA</p>
+                        <input type="text" id="input-hobi" class="edit-field hidden edit-ring w-full px-3 py-1.5 rounded-xl border border-emerald-300 bg-white font-semibold text-sm text-slate-800" placeholder="Hobi yang digemari">
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Kolom Kanan: Tentang Saya, Visi Cita-Cita & Minat Olahraga -->
+            <aside class="space-y-6 animate-entry" style="animation-delay: 0.16s;">
+                
+                <!-- Kartu Tentang & Motivasi -->
+                <div class="glass-card rounded-3xl p-6 shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-3.5">
+                        <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
+                            <i data-lucide="quote" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-slate-900 text-base">Tentang & Motivasi</h3>
+                    </div>
+
+                    <p id="view-bio" class="view-field text-sm text-slate-600 leading-relaxed">
+                        Halo! Saya Aprilia Sari, siswi dari SMPN 47 Batam. Saya memiliki tekad kuat untuk meraih cita-cita menjadi seorang Dokter agar dapat membantu sesama dan menjaga kesehatan masyarakat. Di waktu luang, saya gemar berolahraga untuk menjaga tubuh tetap bugar, sehat, dan bersemangat.
+                    </p>
+                    <textarea id="input-bio" rows="5" class="edit-field hidden edit-ring w-full px-3.5 py-2.5 rounded-2xl border border-sage-300 bg-white text-sm text-slate-700 leading-relaxed" placeholder="Tulis deskripsi singkat tentang dirimu..."></textarea>
+                </div>
+
+                <!-- Kartu Pilar Karakter -->
+                <div class="rounded-3xl bg-gradient-to-br from-sage-800 to-teal-900 text-white p-6 shadow-md relative overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10"></div>
+                    <h3 class="font-display font-bold text-base flex items-center gap-2 mb-4">
+                        <i data-lucide="award" class="w-5 h-5 text-teal-300"></i>
+                        <span>Fokus & Semangat</span>
+                    </h3>
+                    <div class="space-y-3 relative z-10">
+                        <div class="flex items-start gap-3 bg-white/10 rounded-2xl p-3 backdrop-blur-sm">
+                            <i data-lucide="heart-handshake" class="w-5 h-5 text-teal-300 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-teal-200">Impian Medis</h4>
+                                <p class="text-xs text-slate-100 mt-0.5 leading-relaxed">Belajar tekun demi menggapai cita-cita menjadi dokter yang peduli dan profesional.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white/10 rounded-2xl p-3 backdrop-blur-sm">
+                            <i data-lucide="flame" class="w-5 h-5 text-amber-300 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-amber-200">Gaya Hidup Sehat</h4>
+                                <p class="text-xs text-slate-100 mt-0.5 leading-relaxed">Disiplin menjaga kebugaran fisik melalui aktivitas olahraga rutin.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+
+        <!-- Footer Sederhana Tanpa Link Eksternal -->
+        <footer class="text-center pt-4 pb-2">
+            <p class="text-xs text-slate-400">
+                Portofolio Biodata Digital • <span id="footer-nama" class="font-semibold text-sage-700">Aprilia Sari</span> • <span id="footer-sekolah">SMPN 47 Batam</span>
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Kunci penyimpanan permanen di browser (localStorage)
+        const STORAGE_KEY = 'portofolio_biodata_aprilia_sari_v1';
+
+        // Avatar ilustrasi SVG bawaan yang bersih dan estetik (tanpa link eksternal)
+        const DEFAULT_AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+                <defs>
+                    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#e0ede8"/>
+                        <stop offset="100%" stop-color="#ccfbf1"/>
+                    </linearGradient>
+                    <linearGradient id="coat" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="100%" stop-color="#f1f5f9"/>
+                    </linearGradient>
+                </defs>
+                <rect width="240" height="240" fill="url(#bg)"/>
+                <!-- Lingkaran Dekorasi -->
+                <circle cx="120" cy="120" r="95" fill="#ffffff" fill-opacity="0.45"/>
+                <!-- Jas Dokter / Seragam -->
+                <path d="M55 225 C55 175, 85 162, 120 162 C155 162, 185 175, 185 225 Z" fill="url(#coat)" stroke="#cbd5e1" stroke-width="2"/>
+                <!-- Kerah & Hijab/Rambut Rapi -->
+                <path d="M78 102 C78 65, 162 65, 162 102 C162 145, 152 168, 120 168 C88 168, 78 145, 78 102 Z" fill="#32574d"/>
+                <!-- Wajah -->
+                <circle cx="120" cy="106" r="32" fill="#fde6d8"/>
+                <!-- Mata & Senyum -->
+                <circle cx="109" cy="103" r="3" fill="#1e293b"/>
+                <circle cx="131" cy="103" r="3" fill="#1e293b"/>
+                <path d="M112 116 Q120 123 128 116" fill="none" stroke="#be123c" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Stetoskop Ikonik -->
+                <path d="M96 166 C96 192, 144 192, 144 166" fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="144" cy="166" r="5" fill="#0d9488"/>
+                <circle cx="120" cy="186" r="7" fill="#14b8a6" stroke="#ffffff" stroke-width="2"/>
+            </svg>
+        `);
+
+        // Data Default sesuai permintaan pengguna
+        const DEFAULT_DATA = {
+            nama: 'APRILIA SARI',
+            nisn: '01O7790627',
+            jenisKelamin: 'PEREMPUAN',
+            agama: 'ISLAM',
+            asalSekolah: 'SMPN 47 BATAM',
+            citaCita: 'DOKTER',
+            hobi: 'OLAHRAGA',
+            bio: 'Halo! Saya Aprilia Sari, siswi dari SMPN 47 Batam. Saya memiliki tekad kuat untuk meraih cita-cita menjadi seorang Dokter agar dapat membantu sesama dan menjaga kesehatan masyarakat. Di waktu luang, saya gemar berolahraga untuk menjaga tubuh tetap bugar, sehat, dan bersemangat.',
+            avatar: DEFAULT_AVATAR_SVG
+        };
+
+        let currentData = { ...DEFAULT_DATA };
+        let tempAvatar = null;
+        let isEditMode = false;
+
+        // Muat data dari localStorage saat halaman dibuka
+        function loadSavedData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    currentData = { ...DEFAULT_DATA, ...parsed };
+                }
+            } catch (err) {
+                console.error('Gagal membaca penyimpanan lokal:', err);
+            }
+            renderProfile();
+        }
+
+        // Render data ke seluruh elemen tampilan
+        function renderProfile() {
+            document.getElementById('view-nama').textContent = currentData.nama;
+            document.getElementById('view-nama-card').textContent = currentData.nama;
+            document.getElementById('footer-nama').textContent = currentData.nama;
+
+            document.getElementById('view-nisn').textContent = currentData.nisn;
+            document.getElementById('view-nisn-sub').textContent = currentData.nisn;
+
+            document.getElementById('view-jk').textContent = currentData.jenisKelamin;
+            document.getElementById('view-agama').textContent = currentData.agama;
+
+            document.getElementById('view-sekolah').textContent = currentData.asalSekolah;
+            document.getElementById('view-sekolah-sub').textContent = currentData.asalSekolah;
+            document.getElementById('footer-sekolah').textContent = currentData.asalSekolah;
+
+            document.getElementById('view-citacita').textContent = currentData.citaCita;
+            document.getElementById('view-citacita-badge').textContent = currentData.citaCita;
+
+            document.getElementById('view-hobi').textContent = currentData.hobi;
+            document.getElementById('view-hobi-badge').textContent = currentData.hobi;
+
+            document.getElementById('view-bio').textContent = currentData.bio;
+
+            const avatarImg = document.getElementById('display-avatar');
+            avatarImg.src = currentData.avatar || DEFAULT_AVATAR_SVG;
+            avatarImg.onerror = function() {
+                this.src = DEFAULT_AVATAR_SVG;
+            };
+        }
+
+        // Toggle antara Mode Lihat dan Mode Edit
+        function toggleEditMode() {
+            if (!isEditMode) {
+                enterEditMode();
+            } else {
+                saveProfileData();
+            }
+        }
+
+        function enterEditMode() {
+            isEditMode = true;
+            tempAvatar = currentData.avatar;
+
+            // Isi form input dengan nilai saat ini
+            document.getElementById('input-nama').value = currentData.nama;
+            document.getElementById('input-nisn').value = currentData.nisn;
+            document.getElementById('input-jk').value = currentData.jenisKelamin;
+            document.getElementById('input-agama').value = currentData.agama;
+            document.getElementById('input-sekolah').value = currentData.asalSekolah;
+            document.getElementById('input-citacita').value = currentData.citaCita;
+            document.getElementById('input-hobi').value = currentData.hobi;
+            document.getElementById('input-bio').value = currentData.bio;
+
+            // Tampilkan field edit, sembunyikan tampilan baca
+            document.querySelectorAll('.view-field').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.edit-field').forEach(el => el.classList.remove('hidden'));
+            document.getElementById('edit-banner').classList.remove('hidden');
+
+            const uploadBtn = document.getElementById('avatar-upload-btn');
+            uploadBtn.classList.remove('hidden');
+            uploadBtn.classList.add('flex');
+
+            // Ubah tombol header menjadi tombol Simpan
+            const toggleBtn = document.getElementById('btn-toggle-edit');
+            toggleBtn.classList.remove('bg-sage-700', 'hover:bg-sage-800');
+            toggleBtn.classList.add('bg-teal-600', 'hover:bg-teal-700');
+            document.getElementById('edit-btn-text').textContent = 'Simpan Permanen';
+            document.getElementById('edit-btn-icon').setAttribute('data-lucide', 'save');
+            lucide.createIcons();
+        }
+
+        function exitEditMode() {
+            isEditMode = false;
+            tempAvatar = null;
+
+            document.querySelectorAll('.view-field').forEach(el => el.classList.remove('hidden'));
+            document.querySelectorAll('.edit-field').forEach(el => el.classList.add('hidden'));
+            document.getElementById('edit-banner').classList.add('hidden');
+
+            const uploadBtn = document.getElementById('avatar-upload-btn');
+            uploadBtn.classList.add('hidden');
+            uploadBtn.classList.remove('flex');
+
+            const toggleBtn = document.getElementById('btn-toggle-edit');
+            toggleBtn.classList.add('bg-sage-700', 'hover:bg-sage-800');
+            toggleBtn.classList.remove('bg-teal-600', 'hover:bg-teal-700');
+            document.getElementById('edit-btn-text').textContent = 'Edit Biodata';
+            document.getElementById('edit-btn-icon').setAttribute('data-lucide', 'pencil');
+            lucide.createIcons();
+        }
+
+        function cancelEdit() {
+            renderProfile();
+            exitEditMode();
+            showToast('Perubahan dibatalkan.', 'info');
+        }
+
+        // Proses unggah dan kompresi ringan foto profil agar muat permanen di localStorage
+        function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('Pilih file gambar yang valid (JPG/PNG).', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    // Resize gambar maksimal 400x400 agar penyimpanan permanen selalu lancar
+                    const canvas = document.createElement('canvas');
+                    const maxSize = 400;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > maxSize) {
+                            height *= maxSize / width;
+                            width = maxSize;
+                        }
+                    } else {
+                        if (height > maxSize) {
+                            width *= maxSize / height;
+                            height = maxSize;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    tempAvatar = canvas.toDataURL('image/jpeg', 0.85);
+                    document.getElementById('display-avatar').src = tempAvatar;
+                    showToast('Foto dipilih! Klik "Simpan Permanen" untuk mengunci perubahan.', 'info');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Simpan data secara permanen ke localStorage
+        function saveProfileData() {
+            const updated = {
+                nama: document.getElementById('input-nama').value.trim() || DEFAULT_DATA.nama,
+                nisn: document.getElementById('input-nisn').value.trim() || DEFAULT_DATA.nisn,
+                jenisKelamin: document.getElementById('input-jk').value,
+                agama: document.getElementById('input-agama').value,
+                asalSekolah: document.getElementById('input-sekolah').value.trim() || DEFAULT_DATA.asalSekolah,
+                citaCita: document.getElementById('input-citacita').value.trim() || DEFAULT_DATA.citaCita,
+                hobi: document.getElementById('input-hobi').value.trim() || DEFAULT_DATA.hobi,
+                bio: document.getElementById('input-bio').value.trim() || DEFAULT_DATA.bio,
+                avatar: tempAvatar || currentData.avatar
+            };
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+                currentData = updated;
+                renderProfile();
+                exitEditMode();
+                showToast('Biodata berhasil diperbarui dan disimpan permanen!', 'success');
+            } catch (e) {
+                showToast('Gagal menyimpan permanen (ukuran foto terlalu besar).', 'error');
+            }
+        }
+
+        // Modal Konfirmasi Reset
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmResetData() {
+            localStorage.removeItem(STORAGE_KEY);
+            currentData = { ...DEFAULT_DATA };
+            renderProfile();
+            if (isEditMode) {
+                exitEditMode();
+            }
+            closeResetModal();
+            showToast('Data dikembalikan ke biodata asli Aprilia Sari.', 'success');
+        }
+
+        // Notifikasi Toast Modern
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            const styles = {
+                success: 'bg-sage-900 text-white border-sage-700',
+                info: 'bg-slate-800 text-white border-slate-700',
+                error: 'bg-rose-600 text-white border-rose-500'
+            };
+
+            const icons = {
+                success: 'check-circle-2',
+                info: 'info',
+                error: 'alert-circle'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0 ${styles[type] || styles.success}`;
+            toast.innerHTML = `
+                <i data-lucide="${icons[type] || 'check-circle-2'}" class="w-4 h-4 shrink-0 text-teal-300"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Inisialisasi saat halaman siap
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedData();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
